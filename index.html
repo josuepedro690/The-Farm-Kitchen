@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Farm Kitchen — Shelbyville, KY</title>
+<meta name="description" content="The Farm Kitchen in Shelbyville, KY. Farm-fresh breakfast and lunch. Faith-based family restaurant. Open Tue-Sat from 6AM. Call (502) 829-2008.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F5EE;
+    --dark: #1A1408;
+    --green: #3D6B2A;
+    --green-light: #5A9040;
+    --green-pale: #EBF5E0;
+    --brown: #8B5E20;
+    --brown-light: #B07830;
+    --cream: #F5EDD8;
+    --cream2: #EAE0C0;
+    --text: #261A08;
+    --muted: #8A7850;
+    --white: #FFFDF5;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Karla',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+  nav { position:fixed; top:0; width:100%; z-index:200; padding:1rem 4rem; display:flex; justify-content:space-between; align-items:center; background:rgba(248,245,238,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(61,107,42,0.15); }
+  .logo { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--green); font-weight:700; }
+  .logo span { color:var(--brown-light); font-style:italic; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:0.83rem; font-weight:500; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--green); }
+  .nav-cta { background:var(--green); color:white; padding:0.65rem 1.5rem; border-radius:6px; text-decoration:none; font-size:0.83rem; font-weight:600; transition:all 0.2s; }
+  .nav-cta:hover { background:var(--dark); transform:translateY(-1px); }
+
+  .hero { min-height:100vh; padding-top:72px; position:relative; overflow:hidden; display:flex; align-items:center; }
+  .hero-bg { position:absolute; inset:0; background:linear-gradient(135deg, var(--green) 0%, #2A4A18 100%); }
+  .hero-pattern { position:absolute; inset:0; opacity:0.04; background-image:repeating-linear-gradient(45deg,white 0,white 1px,transparent 1px,transparent 30px); }
+  .hero-content { position:relative; max-width:700px; padding:6rem 5rem; }
+  .hero-faith { display:inline-flex; align-items:center; gap:0.6rem; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:0.4rem 1rem; font-size:0.72rem; color:rgba(255,255,255,0.85); font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:2rem; animation:fadeUp 0.7s ease both; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(3rem,6vw,5.5rem); color:white; line-height:1.05; margin-bottom:1rem; animation:fadeUp 0.7s ease both 0.1s; }
+  .hero h1 em { color:#A8D878; font-style:italic; }
+  .hero p { font-size:1rem; color:rgba(255,255,255,0.65); line-height:1.9; max-width:500px; margin-bottom:2.5rem; animation:fadeUp 0.7s ease both 0.2s; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.7s ease both 0.3s; }
+  .btn-cream { background:var(--cream); color:var(--green); padding:0.9rem 2rem; border-radius:6px; text-decoration:none; font-weight:700; font-size:0.9rem; transition:all 0.25s; }
+  .btn-cream:hover { background:white; transform:translateY(-2px); }
+  .btn-gh { border:1.5px solid rgba(255,255,255,0.3); color:white; padding:0.9rem 2rem; border-radius:6px; text-decoration:none; font-weight:500; font-size:0.9rem; transition:all 0.25s; }
+  .btn-gh:hover { background:rgba(255,255,255,0.1); }
+  .hero-side { position:absolute; right:0; top:0; bottom:0; width:380px; background:rgba(0,0,0,0.2); backdrop-filter:blur(8px); padding:5rem 2.5rem; display:flex; flex-direction:column; justify-content:center; gap:1rem; border-left:1px solid rgba(255,255,255,0.1); }
+  .side-stat { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:1.2rem 1.5rem; }
+  .ss-label { font-size:0.65rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:2px; font-weight:600; }
+  .ss-val { color:white; font-size:0.95rem; font-weight:600; margin-top:0.3rem; }
+  .ss-val.big { font-family:'Playfair Display',serif; font-size:2rem; color:#A8D878; }
+
+  .strip { background:var(--brown); padding:1rem 5rem; display:flex; justify-content:space-around; flex-wrap:wrap; gap:1rem; }
+  .strip-item { color:rgba(255,255,255,0.85); font-size:0.82rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; }
+
+  .about { padding:7rem 5rem; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
+  .section-tag { font-size:0.68rem; letter-spacing:3px; text-transform:uppercase; color:var(--green); font-weight:700; margin-bottom:0.8rem; display:block; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.8rem); color:var(--dark); line-height:1.15; margin-bottom:1.2rem; }
+  .section-title em { color:var(--green); }
+  .about p { color:var(--muted); line-height:1.9; font-size:0.95rem; margin-bottom:1rem; }
+  .values { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
+  .val { background:var(--green-pale); border-radius:12px; padding:1.3rem; border:1.5px solid transparent; transition:all 0.25s; }
+  .val:hover { border-color:var(--green-light); transform:translateY(-3px); }
+  .val-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+  .val-name { font-weight:700; color:var(--green); font-size:0.88rem; margin-bottom:0.2rem; }
+  .val-desc { color:var(--muted); font-size:0.8rem; line-height:1.5; }
+  .farm-card { background:var(--dark); border-radius:20px; padding:3rem; }
+  .fc-tag { font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:#A8D878; margin-bottom:1.5rem; display:block; }
+  .fc-text { font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:rgba(255,255,255,0.8); line-height:1.7; margin-bottom:1.5rem; }
+  .fc-author { color:#A8D878; font-size:0.82rem; font-weight:600; }
+
+  .menu-section { padding:7rem 5rem; background:var(--cream); }
+  .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:2.5rem; }
+  .menu-card { background:white; border-radius:14px; padding:1.5rem; border:1.5px solid var(--cream2); transition:all 0.25s; }
+  .menu-card:hover { border-color:var(--green-light); transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,0.07); }
+  .mc-emoji { font-size:2rem; margin-bottom:0.8rem; }
+  .mc-name { font-family:'Playfair Display',serif; font-size:1rem; color:var(--dark); margin-bottom:0.3rem; }
+  .mc-desc { color:var(--muted); font-size:0.82rem; line-height:1.6; margin-bottom:0.8rem; }
+  .mc-tag { display:inline-block; background:var(--green-pale); color:var(--green); font-size:0.65rem; letter-spacing:1px; text-transform:uppercase; font-weight:700; padding:0.2rem 0.6rem; border-radius:4px; }
+
+  .reviews { padding:7rem 5rem; background:var(--green); }
+  .reviews .section-title { color:white; }
+  .reviews .section-tag { color:rgba(255,255,255,0.6); }
+  .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .rev-card { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:1.8rem; transition:background 0.3s; }
+  .rev-card:hover { background:rgba(255,255,255,0.14); }
+  .rev-stars { color:#FFD700; margin-bottom:1rem; }
+  .rev-text { color:rgba(255,255,255,0.7); font-size:0.9rem; line-height:1.8; font-style:italic; margin-bottom:1.5rem; }
+  .rev-author { display:flex; align-items:center; gap:0.8rem; }
+  .rev-av { width:38px; height:38px; border-radius:8px; background:var(--brown); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:0.9rem; flex-shrink:0; }
+  .rev-name { color:white; font-size:0.88rem; font-weight:600; }
+  .rev-sub { color:rgba(255,255,255,0.45); font-size:0.72rem; }
+
+  .contact { padding:7rem 5rem; background:var(--bg); display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+  .contact h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3vw,2.8rem); color:var(--dark); margin-bottom:1rem; }
+  .contact > div > p { color:var(--muted); line-height:1.85; margin-bottom:2rem; }
+  .cinfo-list { display:flex; flex-direction:column; gap:1rem; }
+  .cinfo { display:flex; align-items:center; gap:1rem; background:var(--cream); border-radius:12px; padding:1.2rem 1.5rem; border:1.5px solid var(--cream2); transition:border-color 0.2s; }
+  .cinfo:hover { border-color:var(--green-light); }
+  .cinfo-icon { width:40px; height:40px; border-radius:10px; background:var(--green); display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; flex-shrink:0; }
+  .cinfo-label { font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+  .cinfo-val { color:var(--dark); font-size:0.92rem; font-weight:600; margin-top:0.15rem; }
+  .hours-card { background:var(--dark); border-radius:16px; padding:2.5rem; }
+  .hours-card h3 { font-family:'Playfair Display',serif; font-size:1.3rem; color:#A8D878; margin-bottom:1.5rem; }
+  .h-row { display:flex; justify-content:space-between; padding:0.8rem 0; border-bottom:1px solid rgba(255,255,255,0.07); font-size:0.87rem; }
+  .h-row:last-of-type { border:none; }
+  .h-day { color:rgba(255,255,255,0.5); }
+  .h-time { color:#A8D878; font-weight:700; }
+  .h-closed { color:rgba(255,255,255,0.2); }
+  .call-btn { display:block; text-align:center; background:var(--green); color:white; padding:1rem; border-radius:10px; text-decoration:none; font-weight:700; font-size:0.9rem; margin-top:1.5rem; transition:all 0.25s; }
+  .call-btn:hover { background:var(--green-light); transform:translateY(-2px); }
+
+  footer { background:var(--dark); border-top:1px solid rgba(255,255,255,0.06); padding:2.5rem 5rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'Playfair Display',serif; font-size:1.2rem; color:white; }
+  .footer-logo span { color:#A8D878; font-style:italic; }
+  .footer-copy { color:rgba(255,255,255,0.3); font-size:0.78rem; }
+  .footer-links { display:flex; gap:1.5rem; }
+  .footer-links a { color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.78rem; transition:color 0.2s; }
+  .footer-links a:hover { color:#A8D878; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:960px){
+    nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+    .hero{padding-right:0;} .hero-side{display:none;}
+    .hero-content{padding:5rem 1.5rem 3rem;}
+    .strip{padding:1.5rem;}
+    .about,.contact{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem;}
+    .values{grid-template-columns:1fr 1fr;}
+    .menu-section,.reviews{padding:4rem 1.5rem;}
+    .menu-grid{grid-template-columns:1fr 1fr;}
+    .reviews-grid{grid-template-columns:1fr;}
+    footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">The Farm <span>Kitchen</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="tel:5028292008" class="nav-cta">📞 (502) 829-2008</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-faith">✝ Faith-Based · Family Owned · Shelbyville, KY</div>
+    <h1>The Farm <em>Kitchen</em></h1>
+    <p>Farm-fresh breakfast and lunch made with love in Shelbyville, Kentucky. Real ingredients, generous portions, and a warm community atmosphere that feels like home.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-cream">🌾 See Our Menu</a>
+      <a href="tel:5028292008" class="btn-gh">📞 (502) 829-2008</a>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="side-stat"><div class="ss-label">Google Rating</div><div class="ss-val big">4.9 ⭐</div></div>
+    <div class="side-stat"><div class="ss-label">Reviews</div><div class="ss-val">556 Happy Customers</div></div>
+    <div class="side-stat"><div class="ss-label">Address</div><div class="ss-val">6562 Frankfort Rd, Shelbyville, KY</div></div>
+    <div class="side-stat"><div class="ss-label">Open</div><div class="ss-val">Tue–Sat · 6AM–2PM</div></div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item">🌾 Farm-Fresh Ingredients</div>
+  <div class="strip-item">⭐ 4.9 Google Stars</div>
+  <div class="strip-item">🥩 Hamilton Family Raised Meat</div>
+  <div class="strip-item">✝ Faith-Centered Community</div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <span class="section-tag">Our Story</span>
+    <h2 class="section-title">Farm Fresh, <em>Every Day</em></h2>
+    <p>The Farm Kitchen is run by the Hamilton family, who raise their own meat right here in Shelbyville. When you eat here, you're eating food grown and prepared with genuine care — not shipped from a factory.</p>
+    <p>We're a faith-based restaurant that believes in community, generosity, and honest food. That's why the parking lot is always full and why people drive from all over Kentucky just to eat here.</p>
+    <div class="values">
+      <div class="val"><div class="val-icon">🐄</div><div class="val-name">Own-Raised Meat</div><div class="val-desc">Hamilton family raised, sold in our freezer</div></div>
+      <div class="val"><div class="val-icon">🥚</div><div class="val-name">Farm Fresh</div><div class="val-desc">Real ingredients, nothing processed</div></div>
+      <div class="val"><div class="val-icon">✝</div><div class="val-name">Faith-Based</div><div class="val-desc">Community rooted in kindness and values</div></div>
+      <div class="val"><div class="val-icon">🌿</div><div class="val-name">Local Honey</div><div class="val-desc">And seasonal flowers & plants for sale</div></div>
+    </div>
+  </div>
+  <div class="farm-card">
+    <span class="fc-tag">Customer Review · 5 Stars</span>
+    <p class="fc-text">"Just like going over to your neighbours' house for breakfast and they are amazing chefs with all farm fresh ingredients! Great faith-centered atmosphere — BIG helpings, fair prices and tasty food."</p>
+    <div class="fc-author">— Google Review, 5 Stars ⭐</div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div style="text-align:center;">
+    <span class="section-tag">What We Serve</span>
+    <h2 class="section-title">Fresh, Hearty & <em>Homemade</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card"><div class="mc-emoji">🥩</div><div class="mc-name">Farm Pork Tenderloin</div><div class="mc-desc">Hamilton family raised, served with mac & mashed potatoes</div><span class="mc-tag">Farm Raised</span></div>
+    <div class="menu-card"><div class="mc-emoji">🥣</div><div class="mc-name">Biscuits & Gravy</div><div class="mc-desc">Homemade biscuits with rich sausage gravy — best in Kentucky</div><span class="mc-tag">Customer Favourite</span></div>
+    <div class="menu-card"><div class="mc-emoji">🍳</div><div class="mc-name">Farm Breakfast</div><div class="mc-desc">Eggs, sausage, grits, bacon — all farm fresh</div><span class="mc-tag">Bestseller</span></div>
+    <div class="menu-card"><div class="mc-emoji">🫘</div><div class="mc-name">Mac & Cheese</div><div class="mc-desc">Creamy, homemade side dish</div><span class="mc-tag">Homemade</span></div>
+    <div class="menu-card"><div class="mc-emoji">🥧</div><div class="mc-name">Meatloaf Lunch Special</div><div class="mc-desc">With green beans, mac and a homemade biscuit</div><span class="mc-tag">Daily Special</span></div>
+    <div class="menu-card"><div class="mc-emoji">🍯</div><div class="mc-name">Local Honey</div><div class="mc-desc">Kentucky local honey — also available to take home</div><span class="mc-tag">Local</span></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div style="text-align:center;">
+    <span class="section-tag">Customer Reviews</span>
+    <h2 class="section-title">4.9 Stars — Loved by Kentucky</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Absolutely loved The Farm Kitchen! The pork tenderloin with mac and mashed potatoes was homemade and full of flavor. Staff was super friendly, made us feel right at home!"</p><div class="rev-author"><div class="rev-av">A</div><div><div class="rev-name">Amanda T.</div><div class="rev-sub">Shelbyville, KY · Google Review</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"We drove up and saw the parking lot overwhelmed with cars. What a surprise — best eggs, sausage, biscuits and gravy. Got up to pay and the owner said 'happy thanksgiving, it's free'!"</p><div class="rev-author"><div class="rev-av">R</div><div><div class="rev-name">Robert K.</div><div class="rev-sub">Shelbyville, KY · Google Review</div></div></div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"The Farm Kitchen! BIG helpings, fair prices and tasty food. Ya can't go wrong — one warning, allot yourself 10 minutes to sit and just digest after eating. You're gonna need it!"</p><div class="rev-author"><div class="rev-av">J</div><div><div class="rev-name">James B.</div><div class="rev-sub">Shelbyville, KY · Google Review</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="section-tag">Find Us</span>
+    <h2>Visit The Farm Kitchen</h2>
+    <p>Located on Frankfort Road in Shelbyville. Open Tuesday through Saturday from 6AM. No reservation needed — just walk in!</p>
+    <div class="cinfo-list">
+      <div class="cinfo"><div class="cinfo-icon">📍</div><div><div class="cinfo-label">Address</div><div class="cinfo-val">6562 Frankfort Rd, Shelbyville, KY 40065</div></div></div>
+      <div class="cinfo"><div class="cinfo-icon">📞</div><div><div class="cinfo-label">Phone</div><div class="cinfo-val">(502) 829-2008</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hours-card">
+      <h3>🌾 Store Hours</h3>
+      <div class="h-row"><span class="h-day">Monday</span><span class="h-closed">Closed</span></div>
+      <div class="h-row"><span class="h-day">Tuesday – Saturday</span><span class="h-time">6:00 AM – 2:00 PM</span></div>
+      <div class="h-row"><span class="h-day">Sunday</span><span class="h-closed">Closed</span></div>
+      <a href="tel:5028292008" class="call-btn">📞 Call (502) 829-2008</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">The Farm <span>Kitchen</span></div>
+  <div class="footer-copy">© 2025 The Farm Kitchen · Shelbyville, KY · All rights reserved.</div>
+  <div class="footer-links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
